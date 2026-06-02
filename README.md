@@ -14,6 +14,13 @@ The pipeline automatically:
 
 ---
 
+## 📹 Demo Video
+
+Watch the project in action:
+[View Demo Video](https://www.dropbox.com/scl/fi/bnmv99o0sh7zdh5mupvkp/Screen-Recording-2026-05-28-160703.mp4?rlkey=4ij2jd4fb2e799liuwvn6e9l0&st=deslg4cl&dl=0)
+
+---
+
 # 🏗️ Architecture
 
 ```text
@@ -27,10 +34,10 @@ The pipeline automatically:
             Docker Build
                    │
                    ▼
-             Amazon ECR
+               Amazon ECR
                    │
                    ▼
-             Amazon EKS
+               Amazon EKS
                    │
         ┌──────────┴──────────┐
         ▼                     ▼
@@ -120,31 +127,31 @@ The pipeline automatically:
 
 ```text
 Developer Pushes Code
-          │
-          ▼
-      GitHub
-          │
-          ▼
-      Jenkins
-          │
-          ▼
-   Build Docker Image
-          │
-          ▼
-      Push to ECR
-          │
-          ▼
-      Deploy to EKS
-          │
-          ▼
-     Health Check
-          │
-   ┌──────┴──────┐
-   ▼             ▼
- Success      Failure
-   │             │
-   ▼             ▼
- Live      Rollback
+           │
+           ▼
+       GitHub
+           │
+           ▼
+       Jenkins
+           │
+           ▼
+    Build Docker Image
+           │
+           ▼
+       Push to ECR
+           │
+           ▼
+       Deploy to EKS
+           │
+           ▼
+      Health Check
+           │
+    ┌──────┴──────┐
+    ▼             ▼
+  Success      Failure
+    │             │
+    ▼             ▼
+  Live      Rollback
 Deployment
 ```
 
@@ -225,11 +232,11 @@ If health check fails:
 
 ```text
 Health Check Failed
-        │
-        ▼
+         │
+         ▼
 kubectl rollout undo
-        │
-        ▼
+         │
+         ▼
 Previous Stable Version Restored
 ```
 
@@ -245,17 +252,17 @@ kubectl rollout undo deployment/backend -n portfolio
 
 ```text
 Build Docker Image
-        ↓
+         ↓
 Tag Docker Image
-        ↓
+         ↓
 Login To ECR
-        ↓
+         ↓
 Push To ECR
-        ↓
+         ↓
 Deploy To EKS
-        ↓
+         ↓
 Health Check
-        ↓
+         ↓
 Success / Rollback
 ```
 
